@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard - Certificate Verification</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.3);
+      padding: 15px 30px;
+    }
+
+    .card-box {
+      background: white;
+      color: black;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(20px);}
+      to { opacity:1; transform: translateY(0);}
+    }
+
+    .btn-custom {
+      border-radius: 30px;
+      font-weight: bold;
+    }
+
+    .btn-upload {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-upload:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+    }
+
+    .btn-logout {
+      background: #ff4e88;
+      border: none;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .nav-tabs {
+      border-bottom: 2px solid #eee;
+      margin-bottom: 20px;
+    }
+
+    .nav-tabs .nav-link {
+      color: #666;
+      font-weight: 600;
+      border: none;
+      padding: 15px 25px;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: #667eea;
+      border-bottom: 3px solid #667eea;
+      background: transparent;
+    }
+
+    .table-container {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 20px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th {
+      background: #f5f5f5;
+      padding: 12px;
+      text-align: left;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .table tr:hover {
+      background: #f9f9f9;
+    }
+
+    .badge-admin {
+      background: #667eea;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+    }
+
+    .badge-user {
+      background: #38ef7d;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+    }
+
+    .stats-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      margin: 10px;
+    }
+
+    .stats-number {
+      font-size: 36px;
+      font-weight: bold;
+    }
+
+    .stats-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .message-success {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .message-error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark d-flex justify-content-between align-items-center">
+  <span class="navbar-brand"><i class="fas fa-shield-alt"></i> Admin Dashboard</span>
+  <div>
+    <span class="me-3" id="adminName">Welcome, Admin</span>
+    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</nav>
+
+<div class="container-fluid px-4">
+  
+  <!-- Stats Cards -->
+  <div class="row">
+    <div class="col-md-4">
+      <div class="stats-card">
+        <div class="stats-number" id="certCount">0</div>
+        <div class="stats-label">Total Certificates</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stats-card">
+        <div class="stats-number" id="userCount">0</div>
+        <div class="stats-label">Registered Users</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stats-card">
+        <div class="stats-number" id="adminCount">0</div>
+        <div class="stats-label">Admin Users</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+    <li class="nav-item">
+      <button class="nav-link active" id="certificates-tab" data-bs-toggle="tab" data-bs-target="#certificates" type="button">
+        <i class="fas fa-certificate"></i> Certificates
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button">
+        <i class="fas fa-users"></i> Users
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="adminTabsContent">
+    <!-- Certificates Tab -->
+    <div class="tab-pane fade show active" id="certificates">
+      <div class="card-box">
+        <h4><i class="fas fa-upload"></i> Upload Certificates</h4>
+        <p class="text-muted">Upload an Excel file with certificate details</p>
+        
+        <div class="mb-3">
+          <input type="file" id="excelFile" class="form-control" accept=".xlsx, .xls">
+        </div>
+        
+        <button class="btn-upload" onclick="uploadExcel()">
+          <i class="fas fa-cloud-upload-alt"></i> Upload Certificates
+        </button>
+        
+        <div id="uploadMessage"></div>
+
+        <h5 class="mt-4">Uploaded Certificates</h5>
+        <div class="table-container">
+          <table class="table" id="certTable">
+            <thead>
+              <tr>
+                <th>Certificate ID</th>
+                <th>Student Name</th>
+                <th>Domain</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+              </tr>
+            </thead>
+            <tbody id="certTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users Tab -->
+    <div class="tab-pane fade" id="users">
+      <div class="card-box">
+        <h4><i class="fas fa-users"></i> User Management</h4>
+        <p class="text-muted">View all registered users</p>
+        
+        <div class="table-container">
+          <table class="table" id="userTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser")) || JSON.parse(sessionStorage.getItem("currentUser"));
+
+if (!currentUser) {
+  window.location.href = "login.html";
+} else if (currentUser.role !== "admin") {
+  alert("Access denied! Admin only.");
+  window.location.href = "login.html";
+}
+
+if (currentUser) {
+  document.getElementById("adminName").textContent = "Welcome, " + (currentUser.name || currentUser.username);
+}
+
+function logout(){
+  localStorage.removeItem("currentUser");
+  sessionStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+
+// Load data on page load
+window.onload = function() {
+  loadCertificates();
+  loadUsers();
+  updateStats();
+};
+
+function loadCertificates() {
+  const certificates = JSON.parse(localStorage.getItem("certificates")) || [];
+  const tbody = document.getElementById("certTableBody");
+  
+  if (certificates.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No certificates uploaded yet</td></tr>';
+    return;
+  }
+
+  let html = '';
+  certificates.forEach(cert => {
+    html += `<tr>
+      <td>${cert.certificateId || 'N/A'}</td>
+      <td>${cert.studentName || 'N/A'}</td>
+      <td>${cert.domain || 'N/A'}</td>
+      <td>${cert.startDate || 'N/A'}</td>
+      <td>${cert.endDate || 'N/A'}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function loadUsers() {
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  const tbody = document.getElementById("userTableBody");
+  
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No users registered yet</td></tr>';
+    return;
+  }
+
+  let html = '';
+  users.forEach((user, index) => {
+    const roleBadge = user.role === 'admin' 
+      ? '<span class="badge-admin">Admin</span>' 
+      : '<span class="badge-user">User</span>';
+    
+    const deleteBtn = user.role !== 'admin' 
+      ? `<button class="btn btn-sm btn-danger" onclick="deleteUser(${index})"><i class="fas fa-trash"></i></button>` 
+      : '<span class="text-muted">-</span>';
+    
+    html += `<tr>
+      <td>${user.username || 'N/A'}</td>
+      <td>${user.name || 'N/A'}</td>
+      <td>${user.email || 'N/A'}</td>
+      <td>${roleBadge}</td>
+      <td>${deleteBtn}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function deleteUser(index) {
+  if (!confirm("Are you sure you want to delete this user?")) {
+    return;
+  }
+  
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  users.splice(index, 1);
+  localStorage.setItem("users", JSON.stringify(users));
+  
+  loadUsers();
+  updateStats();
+}
+
+function updateStats() {
+  const certificates = JSON.parse(localStorage.getItem("certificates")) || [];
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  
+  document.getElementById("certCount").textContent = certificates.length;
+  document.getElementById("userCount").textContent = users.length;
+  document.getElementById("adminCount").textContent = users.filter(u => u.role === 'admin').length;
+}
+
+function uploadExcel() {
+  const file = document.getElementById("excelFile").files[0];
+  const messageDiv = document.getElementById("uploadMessage");
+
+  if (!file) {
+    messageDiv.innerHTML = '<div class="message message-error">Please select an Excel file!</div>';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      const jsonData = XLSX.utils.sheet_to_json(sheet);
+
+      if (jsonData.length === 0) {
+        messageDiv.innerHTML = '<div class="message message-error">Excel file is empty!</div>';
+        return;
+      }
+
+      // Check if certificateId exists
+      if (!jsonData[0].certificateId) {
+        messageDiv.innerHTML = '<div class="message message-error">Excel must have column: certificateId</div>';
+        return;
+      }
+
+      // Get existing certificates
+      const existingCerts = JSON.parse(localStorage.getItem("certificates")) || [];
+      
+      // Add new certificates
+      const updatedCerts = [...existingCerts, ...jsonData];
+      localStorage.setItem("certificates", JSON.stringify(updatedCerts));
+
+      messageDiv.innerHTML = `<div class="message message-success">✅ ${jsonData.length} Certificates Uploaded Successfully!</div>`;
+      
+      // Clear file input
+      document.getElementById("excelFile").value = "";
+      
+      // Reload certificates table
+      loadCertificates();
+      updateStats();
+      
+    } catch (error) {
+      messageDiv.innerHTML = '<div class="message message-error">Error processing file: ' + error.message + '</div>';
+    }
+  };
+
+  reader.onerror = function() {
+    messageDiv.innerHTML = '<div class="message message-error">Error reading file!</div>';
+  };
+
+  reader.readAsArrayBuffer(file);
+}
+</script>
+
+</body>
+</html>
+

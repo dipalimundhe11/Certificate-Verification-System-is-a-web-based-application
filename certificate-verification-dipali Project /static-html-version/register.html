@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .register-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 450px;
+      padding: 40px;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .register-header h2 {
+      color: #667eea;
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .register-header p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group .input-icon {
+      position: relative;
+    }
+
+    .form-group .input-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #667eea;
+    }
+
+    .form-group input, 
+    .form-group select {
+      width: 100%;
+      padding: 14px 15px 14px 45px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 14px;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #aaa;
+    }
+
+    .password-requirements {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .password-requirements h6 {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .password-requirements ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .password-requirements li {
+      margin-bottom: 4px;
+    }
+
+    .password-requirements li.valid {
+      color: #28a745;
+    }
+
+    .password-requirements li.invalid {
+      color: #dc3545;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-register:active {
+      transform: translateY(0);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #667eea;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .login-link a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-error {
+      background: #fee;
+      color: #c00;
+      border: 1px solid #fcc;
+    }
+
+    .alert-success {
+      background: #efe;
+      color: #060;
+      border: 1px solid #cfc;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="register-container">
+  <div class="register-header">
+    <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+    <p>Join our Certificate Verification System</p>
+  </div>
+
+  <div id="alertMessage" class="alert hidden"></div>
+
+  <form id="registerForm" onsubmit="handleRegister(event)">
+    <div class="form-group">
+      <label>Full Name</label>
+      <div class="input-icon">
+        <i class="fas fa-user"></i>
+        <input 
+          type="text" 
+          id="fullName" 
+          placeholder="Enter your full name"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <div class="input-icon">
+        <i class="fas fa-envelope"></i>
+        <input 
+          type="email" 
+          id="email" 
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <div class="input-icon">
+        <i class="fas fa-at"></i>
+        <input 
+          type="text" 
+          id="username" 
+          placeholder="Choose a username"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-icon">
+        <i class="fas fa-lock"></i>
+        <input 
+          type="password" 
+          id="password" 
+          placeholder="Create a strong password"
+          onkeyup="validatePassword()"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <div class="input-icon">
+        <i class="fas fa-lock"></i>
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          placeholder="Confirm your password"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Account Type</label>
+      <div class="input-icon">
+        <i class="fas fa-user-tag"></i>
+        <select id="role">
+          <option value="user">User</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="password-requirements">
+      <h6><i class="fas fa-shield-alt"></i> Password Requirements:</h6>
+      <ul>
+        <li id="req-length"><i class="fas fa-circle"></i> At least 8 characters</li>
+        <li id="req-upper"><i class="fas fa-circle"></i> One uppercase letter (A-Z)</li>
+        <li id="req-lower"><i class="fas fa-circle"></i> One lowercase letter (a-z)</li>
+        <li id="req-number"><i class="fas fa-circle"></i> One number (0-9)</li>
+        <li id="req-special"><i class="fas fa-circle"></i> One special character (@$!%*?&)</li>
+      </ul>
+    </div>
+
+    <button type="submit" class="btn-register">
+      <i class="fas fa-user-plus"></i> Register Now
+    </button>
+  </form>
+
+  <div class="login-link">
+    Already have an account? <a href="login.html">Login here</a>
+  </div>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// Create admin automatically if not exists
+if (!users.find(u => u.username === "Admin@12")) {
+  users.push({
+    username: "Admin@12",
+    password: "Admin@12345",
+    role: "admin",
+    name: "Admin",
+    email: "admin@example.com"
+  });
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+function validatePassword() {
+  const password = document.getElementById("password").value;
+  
+  // Check each requirement
+  const reqLength = password.length >= 8;
+  const reqUpper = /[A-Z]/.test(password);
+  const reqLower = /[a-z]/.test(password);
+  const reqNumber = /\d/.test(password);
+  const reqSpecial = /[@$!%*?&]/.test(password);
+
+  // Update UI
+  updateReqItem("req-length", reqLength);
+  updateReqItem("req-upper", reqUpper);
+  updateReqItem("req-lower", reqLower);
+  updateReqItem("req-number", reqNumber);
+  updateReqItem("req-special", reqSpecial);
+
+  return reqLength && reqUpper && reqLower && reqNumber && reqSpecial;
+}
+
+function updateReqItem(id, isValid) {
+  const element = document.getElementById(id);
+  if (isValid) {
+    element.classList.add("valid");
+    element.classList.remove("invalid");
+    element.innerHTML = '<i class="fas fa-check-circle"></i> ' + element.textContent.replace(/^<i class="[^"]+"><\/i>\s*/, '');
+  } else {
+    element.classList.add("invalid");
+    element.classList.remove("valid");
+    element.innerHTML = '<i class="fas fa-circle"></i> ' + element.textContent.replace(/^<i class="[^"]+"><\/i>\s*/, '');
+  }
+}
+
+function showAlert(message, type) {
+  const alert = document.getElementById("alertMessage");
+  alert.className = "alert alert-" + type;
+  alert.textContent = message;
+  alert.classList.remove("hidden");
+  
+  if (type === "success") {
+    setTimeout(() => {
+      alert.classList.add("hidden");
+    }, 3000);
+  }
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const role = document.getElementById("role").value;
+
+  // Validate full name
+  if (!fullName) {
+    showAlert("Please enter your full name", "error");
+    return;
+  }
+
+  // Validate email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    showAlert("Please enter a valid email address", "error");
+    return;
+  }
+
+  // Validate username
+  if (!username) {
+    showAlert("Please enter a username", "error");
+    return;
+  }
+
+  // Validate password
+  if (!validatePassword()) {
+    showAlert("Please meet all password requirements", "error");
+    return;
+  }
+
+  // Check password match
+  if (password !== confirmPassword) {
+    showAlert("Passwords do not match", "error");
+    return;
+  }
+
+  // Check if username exists
+  if (users.find(u => u.username === username)) {
+    showAlert("Username already exists. Please choose another.", "error");
+    return;
+  }
+
+  // Check if email exists
+  if (users.find(u => u.email === email)) {
+    showAlert("Email already registered. Please use another email.", "error");
+    return;
+  }
+
+  // Create new user
+  const newUser = {
+    username,
+    password,
+    email,
+    name: fullName,
+    role
+  };
+
+  users.push(newUser);
+  localStorage.setItem("users", JSON.stringify(users));
+
+  showAlert("Account created successfully! Redirecting to login...", "success");
+  
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
+

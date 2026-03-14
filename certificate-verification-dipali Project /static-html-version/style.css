@@ -1,0 +1,129 @@
+/* Certificate Verification System - Styles */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 800px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+h2 {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.card {
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border: none;
+}
+
+.card h4 {
+  color: #333;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #667eea, #764ba2);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 30px;
+  transition: transform 0.3s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #764ba2, #667eea);
+}
+
+.btn-success {
+  background: linear-gradient(to right, #11998e, #38ef7d);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 30px;
+  transition: transform 0.3s;
+}
+
+.btn-success:hover {
+  transform: scale(1.05);
+}
+
+.btn-warning {
+  background: linear-gradient(to right, #f093fb, #f5576c);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  transition: transform 0.3s;
+}
+
+.btn-warning:hover {
+  transform: scale(1.05);
+  color: white;
+}
+
+.form-control {
+  border-radius: 25px;
+  padding: 12px 20px;
+  border: 2px solid #ddd;
+  transition: border-color 0.3s;
+}
+
+.form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+#certificateResult {
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+#certificateResult h3 {
+  color: #667eea;
+  margin-bottom: 20px;
+}
+
+#certificateResult p {
+  font-size: 16px;
+  color: #333;
+  margin: 10px 0;
+}
+
+#certificateResult strong {
+  color: #764ba2;
+}
+
+.d-none {
+  display: none;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.p-3 {
+  padding: 1rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+

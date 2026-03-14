@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard - Certificate Verification</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .card-box {
+      background: white;
+      color: black;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(20px);}
+      to { opacity:1; transform: translateY(0);}
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.3);
+    }
+
+    .btn-custom {
+      border-radius: 30px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark px-3">
+  <span class="navbar-brand">🎓 Certificate Verification</span>
+  <div>
+    <span class="me-3" id="userName">Welcome, User</span>
+    <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="card-box col-md-8 mx-auto text-center">
+
+    <h3 class="mb-4">🔍 Search Certificate</h3>
+
+    <div class="input-group mb-3">
+      <input type="text" id="searchId" class="form-control" placeholder="Enter Certificate ID">
+      <button class="btn btn-success" onclick="searchCertificate()">Search</button>
+    </div>
+
+    <div id="errorMessage" class="alert alert-danger d-none"></div>
+
+    <div id="certificateResult" class="mt-4 d-none">
+      <div class="card p-4 bg-light">
+        <h4>📜 Internship Certificate</h4>
+        <hr>
+        <p><strong>Certificate ID:</strong> <span id="certId"></span></p>
+        <p><strong>Student Name:</strong> <span id="studentName"></span></p>
+        <p><strong>Domain:</strong> <span id="domain"></span></p>
+        <p><strong>Duration:</strong> <span id="duration"></span></p>
+        <button class="btn btn-warning mt-2" onclick="downloadCertificate()">📥 Download PDF</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser")) || JSON.parse(sessionStorage.getItem("currentUser"));
+
+if (!currentUser) {
+  window.location.href = "login.html";
+}
+
+if (currentUser.role === "admin") {
+  // Admins shouldn't access user page, redirect to admin
+  window.location.href = "admin.html";
+}
+
+if (currentUser) {
+  document.getElementById("userName").textContent = "Welcome, " + (currentUser.name || currentUser.username);
+}
+
+function logout(){
+  localStorage.removeItem("currentUser");
+  sessionStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+
+let currentCert = null;
+
+function searchCertificate() {
+  const certId = document.getElementById("searchId").value.trim();
+  const errorDiv = document.getElementById("errorMessage");
+  const resultDiv = document.getElementById("certificateResult");
+
+  if (!certId) {
+    errorDiv.textContent = "Please enter a Certificate ID!";
+    errorDiv.classList.remove("d-none");
+    resultDiv.classList.add("d-none");
+    return;
+  }
+
+  // Get certificates from localStorage
+  const certificates = JSON.parse(localStorage.getItem("certificates")) || [];
+  
+  // Search for the certificate (case-insensitive)
+  const cert = certificates.find(c => 
+    c.certificateId && c.certificateId.toString().toLowerCase() === certId.toLowerCase()
+  );
+
+  errorDiv.classList.add("d-none");
+
+  if (!cert) {
+    errorDiv.textContent = "Certificate not found! Please check the Certificate ID.";
+    errorDiv.classList.remove("d-none");
+    resultDiv.classList.add("d-none");
+    return;
+  }
+
+  // Show certificate details
+  currentCert = cert;
+  document.getElementById("certId").textContent = cert.certificateId;
+  document.getElementById("studentName").textContent = cert.studentName;
+  document.getElementById("domain").textContent = cert.domain;
+  document.getElementById("duration").textContent = (cert.startDate || "N/A") + " to " + (cert.endDate || "N/A");
+  
+  resultDiv.classList.remove("d-none");
+}
+
+function downloadCertificate() {
+  if (!currentCert) return;
+  
+  // Simple alert for download
+  alert("Download feature requires backend connection. Certificate ID: " + currentCert.certificateId);
+}
+</script>
+
+</body>
+</html>
+

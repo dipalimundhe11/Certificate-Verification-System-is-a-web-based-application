@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - Certificate Verification</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 400px;
+      padding: 40px;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .login-header .logo {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+    }
+
+    .login-header .logo i {
+      font-size: 30px;
+      color: white;
+    }
+
+    .login-header h2 {
+      color: #333;
+      font-weight: 700;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .login-header p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group .input-icon {
+      position: relative;
+    }
+
+    .form-group .input-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #667eea;
+      font-size: 16px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 15px 14px 45px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 14px;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #aaa;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      font-size: 13px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      color: #666;
+    }
+
+    .remember-me input {
+      margin-right: 8px;
+      width: 16px;
+      height: 16px;
+      accent-color: #667eea;
+    }
+
+    .forgot-password {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e0e0e0;
+    }
+
+    .divider span {
+      padding: 0 15px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .social-login {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .social-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      border: 2px solid #e0e0e0;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 20px;
+    }
+
+    .social-btn:hover {
+      border-color: #667eea;
+      background: #f8f9fa;
+    }
+
+    .social-btn.google {
+      color: #db4437;
+    }
+
+    .social-btn.facebook {
+      color: #4267B2;
+    }
+
+    .social-btn.twitter {
+      color: #1DA1F2;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #667eea;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .register-link a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-error {
+      background: #fee;
+      color: #c00;
+      border: 1px solid #fcc;
+    }
+
+    .alert-success {
+      background: #efe;
+      color: #060;
+      border: 1px solid #cfc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .loading {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .loading i {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-header">
+    <div class="logo">
+      <i class="fas fa-certificate"></i>
+    </div>
+    <h2>Welcome Back!</h2>
+    <p>Login to verify certificates</p>
+  </div>
+
+  <div id="alertMessage" class="alert hidden"></div>
+
+  <form id="loginForm" onsubmit="handleLogin(event)">
+    <div class="form-group">
+      <label>Username or Email</label>
+      <div class="input-icon">
+        <i class="fas fa-user"></i>
+        <input 
+          type="text" 
+          id="username" 
+          placeholder="Enter username or email"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-icon">
+        <i class="fas fa-lock"></i>
+        <input 
+          type="password" 
+          id="password" 
+          placeholder="Enter your password"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="remember-forgot">
+      <label class="remember-me">
+        <input type="checkbox" id="rememberMe">
+        Remember me
+      </label>
+      <a href="#" class="forgot-password">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="btn-login" id="loginBtn">
+      <i class="fas fa-sign-in-alt"></i>
+      Login
+    </button>
+  </form>
+
+  <div class="register-link">
+    Don't have an account? <a href="register.html">Create one</a>
+  </div>
+</div>
+
+<script>
+function showAlert(message, type) {
+  const alert = document.getElementById("alertMessage");
+  alert.className = "alert alert-" + type;
+  alert.textContent = message;
+  alert.classList.remove("hidden");
+  
+  if (type === "success") {
+    setTimeout(() => {
+      alert.classList.add("hidden");
+    }, 3000);
+  }
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  
+  const usernameOrEmail = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const rememberMe = document.getElementById("rememberMe").checked;
+
+  if (!usernameOrEmail) {
+    showAlert("Please enter username or email", "error");
+    return;
+  }
+
+  if (!password) {
+    showAlert("Please enter password", "error");
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // Find user by username or email
+  const user = users.find(u => 
+    (u.username === usernameOrEmail || u.email === usernameOrEmail) && 
+    u.password === password
+  );
+
+  if (!user) {
+    showAlert("Invalid username/email or password", "error");
+    return;
+  }
+
+  // Store current user
+  const currentUser = {
+    username: user.username,
+    name: user.name,
+    email: user.email,
+    role: user.role
+  };
+
+  if (rememberMe) {
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+  } else {
+    sessionStorage.setItem("currentUser", JSON.stringify(currentUser));
+  }
+
+  showAlert("Login successful! Redirecting...", "success");
+
+  setTimeout(() => {
+    if (user.role === "admin") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "user.html";
+    }
+  }, 1500);
+}
+
+// Check if already logged in
+window.onload = function() {
+  const currentUser = localStorage.getItem("currentUser") || sessionStorage.getItem("currentUser");
+  if (currentUser) {
+    const user = JSON.parse(currentUser);
+    if (user.role === "admin") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "user.html";
+    }
+  }
+};
+</script>
+
+</body>
+</html>
+
